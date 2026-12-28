@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1118" />
+  <meta name="description" content="Compare les prix du marché EVE Online dans les grands hubs de New Eden." />
+  <title>Marché et trading — New Eden Market</title>
+  <link rel="preconnect" href="https://esi.evetech.net" />
+  <link rel="preconnect" href="https://www.fuzzwork.co.uk" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="market">
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="New Eden Market accueil"><span class="brand-mark">N</span><span>NEW EDEN <b>MARKET</b></span></a>
+      <div class="top-meta"><span class="live-dot"></span><span>DONNÉES ESI TRANQUILITY</span><span class="separator">/</span><span id="updatedAt">En attente des données</span></div>
+    </header><nav class="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="market.html" aria-current="page">Marché & trading</a><a href="mining.html">Minage</a><a href="compression.html">Compression</a><a href="routes.html">Trajets</a></nav>
+
+    <main id="top">
+<section class="page-hero"><h1>Marché <em>& trading</em></h1><p>Compare les ordres d’achat et de vente, les volumes et les sauts depuis ton système.</p></section>      <section class="workspace">
+        <div class="section-head"><div><div class="eyebrow">01 / SÉLECTION DU MARCHÉ</div><h2>Que veux-tu comparer ?</h2></div><span class="subtle">UNIVERS TRANQUILITY</span></div>
+        <div class="toolbar">
+          <div class="search-wrap"><span class="search-icon">⌕</span><input id="itemSearch" type="search" placeholder="Ex. Veldspar grade III, Compressed Veldspar…" aria-label="Rechercher un objet" autocomplete="off" /><button id="addItem" class="add-btn">AJOUTER +</button></div>
+          <div id="suggestions" class="suggestions" hidden></div>
+        </div>
+        <div class="location-row">
+          <div class="location-copy"><strong>TON EMPLACEMENT EN JEU</strong><span>Indique ton système solaire actuel pour calculer les sauts jusqu’à chaque marché.</span></div>
+          <div class="location-controls"><input id="originSystem" type="text" placeholder="Ex. : Perimeter, Jita, Dodixie…" autocomplete="off" /><button id="saveOrigin" class="add-btn" type="button">DÉFINIR</button></div>
+          <p id="originStatus" class="location-status">Aucun système de départ défini · les distances seront masquées.</p>
+        </div>
+        <div class="scope-row"><label for="scopeSelect">PÉRIMÈTRE DE RECHERCHE</label><select id="scopeSelect"><option value="all" selected>Tous les marchés NPC détectés (toutes régions)</option><option value="main">5 grands hubs uniquement (scan rapide)</option></select><label for="securityFilter">SÉCURITÉ DES STATIONS</label><select id="securityFilter"><option value="all">Toutes les zones</option><option value="high">High Sec uniquement (0,5 à 1,0)</option><option value="low">Low Sec uniquement (0,1 à 0,4)</option><option value="empire">High Sec + Low Sec</option><option value="null">Null Sec uniquement (0,0 et moins)</option></select><p>Pour rechercher des stations Low Sec ou Null Sec, sélectionne « toutes régions ». Le filtre porte sur la destination, pas sur la sécurité du trajet.</p></div>
+        <div class="category-row" role="group" aria-label="Catégories">
+          <button class="category active" data-category="all">TOUT</button><button class="category" data-category="ore">MINERAIS</button><button class="category" data-category="gas">GAZ</button><button class="category" data-category="moon">MATÉRIAUX LUNAIRES</button><button class="category" data-category="mineral">MINÉRAUX</button>
+        </div>
+        <div class="variant-panel"><label for="oreFamily">Choisir une famille de minerai</label><select id="oreFamily"><option value="">Tous les minerais</option></select><label for="oreForm">Forme</label><select id="oreForm"><option value="all">Brut et compressé</option><option value="raw">Brut</option><option value="compressed">Compressé</option></select></div><div class="preset-list" id="presetList"></div><p id="presetNote" class="location-status">Sélectionne un grade ou une forme. Le nom exact est vérifié lors de l’ajout.</p>
+        <div class="selected-row"><div><span class="eyebrow">ÉLÉMENTS SÉLECTIONNÉS</span><div id="selectedItems" class="chips"><span class="empty">Sélectionne un élément ci-dessus ou recherche un objet.</span></div></div><button id="compareBtn" class="primary-btn">COMPARER LES PRIX <span>↗</span></button></div>
+      </section>      <section class="results" id="resultsSection">
+        <div class="section-head"><div><div class="eyebrow">02 / COMPARATIF DES HUBS</div><h2>Vue du marché</h2></div><div class="result-tools"><label class="sort-label" for="marketSort">TRIER PAR</label><select id="marketSort" class="sort-select"><option value="jumps">Sauts : moins → plus</option><option value="sell">Prix de vente : moins → plus</option><option value="buy">Prix d’achat : plus → moins</option><option value="security-desc">Sécurité : plus → moins</option><option value="security-asc">Sécurité : moins → plus</option></select><span id="resultStatus" class="subtle">Aucune recherche lancée</span><button id="refreshBtn" class="icon-btn" title="Actualiser" aria-label="Actualiser">↻</button></div></div>
+        <div id="notice" class="notice">Choisis un ou plusieurs objets puis lance la comparaison. Le mode complet recherche les stations NPC ayant des ordres actifs dans toutes les régions. Les structures de joueurs nécessitent une connexion EVE (ESI OAuth) et ne sont pas incluses dans ce scan public.</div>
+        <div id="loading" class="loading" hidden><span class="spinner"></span> Lecture des marchés de New Eden…</div>
+        <p id="marketSecurityStatus" class="location-status" role="status" hidden></p><div id="results" class="results-grid"></div>
+      </section>    </main>
+    <footer><div class="footer-brand">NEW EDEN <b>MARKET</b></div><p>Outil indépendant, non affilié à CCP Games. EVE Online et tous les éléments associés sont des marques de CCP hf.</p><p>Prix issus de l'ESI officiel · Montants en ISK · Distances en sauts depuis le système de départ indiqué. Les coûts de transport ne sont pas inclus. Le scan complet peut nécessiter plusieurs dizaines de requêtes par objet.</p><div class="footer-links"><a href="https://esi.evetech.net/ui/" target="_blank" rel="noreferrer">Documentation ESI ↗</a><a href="https://www.eveonline.com/" target="_blank" rel="noreferrer">EVE Online ↗</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub Pages ↗</a></div></footer>
+  </div>
+  <script src="core.js"></script><script src="app.js"></script>
+</body>
+</html>

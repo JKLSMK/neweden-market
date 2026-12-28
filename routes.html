@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1118" />
+  <meta name="description" content="Compare les prix du marché EVE Online dans les grands hubs de New Eden." />
+  <title>Trajets — New Eden Market</title>
+  <link rel="preconnect" href="https://esi.evetech.net" />
+  <link rel="preconnect" href="https://www.fuzzwork.co.uk" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="routes">
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="New Eden Market accueil"><span class="brand-mark">N</span><span>NEW EDEN <b>MARKET</b></span></a>
+      <div class="top-meta"><span class="live-dot"></span><span>DONNÉES ESI TRANQUILITY</span><span class="separator">/</span><span id="updatedAt">En attente des données</span></div>
+    </header><nav class="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="market.html">Marché & trading</a><a href="mining.html">Minage</a><a href="compression.html">Compression</a><a href="routes.html" aria-current="page">Trajets</a></nav>
+
+    <main id="top">
+<section class="page-hero"><h1>Trajets <em>& distances</em></h1><p>Calcule le nombre de sauts vers les cinq grands hubs et une destination de ton choix. Ton départ sera mémorisé pour le comparateur.</p></section><section class="workspace">
+<div class="location-row"><label for="routeOrigin">Système de départ</label><div class="location-controls"><input id="routeOrigin" placeholder="Ex. Perimeter"><button id="routeCalculate" type="button" class="add-btn">CALCULER</button></div><label for="routeDestination">Destination supplémentaire (facultatif)</label><div class="location-controls"><input id="routeDestination" placeholder="Ex. Stacmon"></div><p id="routeStatus" class="location-status" role="status">Indique ton système de départ.</p></div>
+<div class="section-head"><h2>Distance vers les hubs</h2><span class="subtle">CHEMIN LE PLUS COURT</span></div><div id="routeResults" class="results-grid"></div></section>    </main>
+    <footer><div class="footer-brand">NEW EDEN <b>MARKET</b></div><p>Outil indépendant, non affilié à CCP Games. EVE Online et tous les éléments associés sont des marques de CCP hf.</p><p>Prix issus de l'ESI officiel · Montants en ISK · Distances en sauts depuis le système de départ indiqué. Les coûts de transport ne sont pas inclus. Le scan complet peut nécessiter plusieurs dizaines de requêtes par objet.</p><div class="footer-links"><a href="https://esi.evetech.net/ui/" target="_blank" rel="noreferrer">Documentation ESI ↗</a><a href="https://www.eveonline.com/" target="_blank" rel="noreferrer">EVE Online ↗</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub Pages ↗</a></div></footer>
+  </div>
+  <script src="core.js"></script><script src="routes.js"></script>
+</body>
+</html>
